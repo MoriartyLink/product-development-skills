@@ -1,60 +1,60 @@
 ---
 name: prd-discovery
-description: Interview a product owner about a product idea or first release, then turn the answers into linked Markdown product requirements documents for user review and developer handoff.
+description: Use this skill to interview someone about a product idea and turn their answers into a full product requirements document (PRD).
 ---
 
-# PRD discovery
+# How I plan a product
 
-## Start with the brief
+I usually start with a rough idea and one thing someone needs to do. Help me work out the rest by asking questions. By the end, I want a plan I can read, change, and hand to the person building it.
 
-Work from the product idea, one real workflow, first-release priorities, constraints, available evidence, and any past output examples the user shares. A rough description is enough to begin. Establish the output folder before writing files. Keep the deliverables there and limit the work to documentation.
+## Start with one real task
 
-Use the section coverage in the [PRD template](https://docs.google.com/presentation/d/17RV8TUWnpRKk9Hlz7eUbz0ib7jvVD1l9ei3a_HVzwBI/edit?usp=sharing). If it is unavailable, the bundled document structure provides the section list. Use past projects to guide organization and detail. Ground product facts in this brief, the user's answers, and evidence from this product.
+Tell me what you think I want to build in a sentence. Use a real example from my brief if I gave you one. Find out who has the problem, what they do today, and what a good first version would let them finish.
 
-## Conduct the interview
+If I share an old document, use it to see how I like things organized. Get the facts for this product from me and from evidence I share about it. Use the slide template for the topics to cover. The file lists below also work if the slides are unavailable. [PRD slide template](https://docs.google.com/presentation/d/17RV8TUWnpRKk9Hlz7eUbz0ib7jvVD1l9ei3a_HVzwBI/edit?usp=sharing)
 
-1. Briefly reflect the product idea in your first reply and ask the first six numbered questions. At the start of each cycle, read the current [discovery questions](discovery-questions.md) and use them as the interview guide.
-2. Wait for the user's answers before each new batch. Track answers by question number across turns. Accept short answers, “undecided,” and “not applicable.”
-3. Tailor later questions to the people, examples, and decisions already mentioned. Replace answered or inapplicable questions with substantive gaps. Follow up when ambiguity would change a requirement.
-4. Cover the whole product and ask at least 50 distinct numbered questions. Count only questions actually put to the user. After the user answers the final batch, summarize agreed scope and outstanding decisions, then write the document set. Carry unresolved choices into the draft as open questions.
+## Ask me before you write
 
-## Write and review the PRD
+- Start each cycle with the latest [discovery questions](discovery-questions.md). In your first reply, ask six numbered questions. Wait for my answers before sending the next batch.
+- Ask me **at least 50 distinct questions** across the whole product. Count the questions you actually ask me. Keep track of my answers by number.
+- Use my answers to shape what comes next. If I already covered something or a question doesn’t fit, ask about a gap. If I say “keep it simple,” ask which step I would remove.
+- A short answer is fine. If I say “undecided,” keep the choice open. If I say “doesn’t apply,” move on.
+- After I answer the last batch, sum up what belongs in the first version, what can wait, and what I still need to decide. Then write the PRD.
 
-Follow the [PRD document structure](#prd-document-structure) to create the linked planning documents and project record. Distinguish confirmed requirements, proposals, open questions, and verified behavior. Give each business rule one primary home and link to it elsewhere.
+## Give me one place to start reading
 
-Walk through the main story from its first action to its outcome, including the consequential exception. Check that the swimlane, permissions, screens, data, manual, and acceptance criteria agree at each step. Surface conflicting sources as decisions for the user. Finish with the path to `context/project-overview.md` and the open decision with the greatest impact on the first release, if one remains.
+Find out where I want the files saved. Keep this work to documentation and put everything in that folder. Start with `context/project-overview.md`. Give me the product name, draft version and date, scope of the first release, and any terms people need to know. Use relative links to each file so I can follow a decision from the overview to the details.
 
-# PRD document structure
+### What I want to build · `docs/`
 
-Keep every file under the product's designated output folder. Write for the users reviewing the workflow and the developer implementing it.
-
-## Entry point
-
-Use `context/project-overview.md` to introduce the product, draft version and date, first-release scope, and any glossary needed to understand the requirements. Link to every planning document and project record using relative paths such as `../docs/vision.md` and `decision-log.md`.
-
-## Planning documents
-
-| Planning file under `docs/` | Review content |
+| File | What I want to find there |
 | --- | --- |
-| `vision.md` | Problem, proposed solution, affected users, first-release boundaries, and how we will recognize success. Mark any suggested metric or target as proposed. |
-| `roadmap.md` | The smallest useful release, later increments, dependencies, and observable exit criteria. Use dates only when supplied. |
-| `goals-tasks-tools.md` | Before-and-after workflow, module list, and the user goal, tasks, current tools, proposed tools, and alternatives for each module. |
-| `archetypes.md` | User roles, goals, and permissions. For technical archetypes, describe relevant devices, systems, integrations, and operating constraints. Identify choices still open. |
-| `swimlanes.md` | Trace the main workflow from trigger to outcome. Show who acts at each step, what the system does, and where work changes hands. Include the consequential exception path. A role-column table is sufficient. |
-| `user-stories.md` | Give each in-scope story a stable ID, actor, goal, and reason. State acceptance criteria as observable outcomes for the normal path and meaningful failures or permission boundaries. |
-| `screens-list.md` and `navigation-list.md` | Map stories to screens, roles, actions, and relevant states. Show where users enter, what they can reach, and where they land after each action. |
-| `attributes-list.md` | For data needed by the stories, identify its meaning, who supplies it, requiredness, validation, visibility, and relevant relationships. Flag unresolved rules. |
-| `user-manual.md` | Draft short, role-based instructions for the main tasks. Label proposed procedures as planned until verified. |
+| `vision.md` | Who has the problem, how the product could help, what’s in scope, and how we’ll know it helped. Label any suggested target as a proposal. |
+| `roadmap.md` | What comes first, what depends on it, and how I’ll know each stage is ready. Use dates I’ve supplied. |
+| `goals-tasks-tools.md` | For each part of the product, show the goal, how people do the task today, what changes, and which tools or alternatives they could use. |
+| `archetypes.md` | Who uses it, what each person needs, and what they’re allowed to do. Include the devices, connected systems, and working conditions that matter. Flag choices still open. |
+| `swimlanes.md` | Walk through one task from start to finish. Show who acts, who takes over next, and what happens if a step fails. A simple table works. |
+| `user-stories.md` | Give each story a stable ID. Say who wants to do what, why, and what someone can check to tell it worked. Cover the important failures and access rules. |
+| `screens-list.md` | For each story, show which screen serves it, who uses it, what they can do, and what they see while waiting or after an error. |
+| `navigation-list.md` | Show where each user starts, which screens they can reach, and where each action takes them. Link back to the story. |
+| `attributes-list.md` | For each piece of data, explain what it means, who provides or sees it, when it’s required, what makes it valid, and how it connects to other records. Mark open rules. |
+| `user-manual.md` | Give each role short steps for its main tasks. Mark a procedure as planned until someone verifies it. |
 
-## Project record
+### What we know so far · `context/`
 
-| File under `context/` | What to record |
+| File | What belongs there |
 | --- | --- |
-| `current-state.md` | Verified behavior and the test, demo, code, or observed result supporting it. |
-| `architecture.md` | Actual technical structure evidenced by the implementation. |
-| `code-standards.md` | Coding conventions observed in this product's code. |
-| `ui-context.md` | Interface patterns observed in this product. |
-| `decision-log.md` | Accepted choices and their reasons. |
-| `progress-tracker.md` | Status of documentation and implementation work. Count a finished PRD as documentation progress. |
+| `current-state.md` | What works today and the code, test, or demo that shows it. |
+| `architecture.md` | How the parts that already exist fit together. |
+| `code-standards.md` | Coding habits visible in the actual code. |
+| `ui-context.md` | Screen layouts and controls people can see in the product today. |
+| `decision-log.md` | What we decided and why. |
+| `progress-tracker.md` | What we’ve finished and what comes next. Count a finished PRD as documentation work. |
 
-Where implementation evidence is unavailable, use a brief `unverified` entry. Keep proposed behavior in the planning documents. Record unresolved choices as open questions in the relevant document and link to them from the overview.
+## Check the plan the way someone would use it
+
+Pick one story. Follow the person from their first action to the result, then try a case where something goes wrong. Do the screen, access rule, data, testable outcome, and manual all describe the same thing?
+
+Give each rule one home and link to it elsewhere. Label suggestions as proposals. If we can’t verify how something works today, write `unverified`. If two sources disagree, write down the choice I need to make and link to it from the overview.
+
+Finish by giving me the path to the overview and, if a decision is still open, the one that matters most for the first release.
