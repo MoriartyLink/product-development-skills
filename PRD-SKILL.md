@@ -1,9 +1,4 @@
----
-name: prd-discovery
-description: Use this skill to interview someone about a product idea and turn their answers into a full product requirements document (PRD).
----
-
-# How I plan a product
+# PRD skill
 
 I usually start with a rough idea and one thing someone needs to do. Help me work out the rest by asking questions. By the end, I want a plan I can read, change, and hand to the person building it.
 
@@ -20,6 +15,21 @@ If I share an old document, use it to see how I like things organized. Get the f
 - Use my answers to shape what comes next. If I already covered something or a question doesn’t fit, ask about a gap. If I say “keep it simple,” ask which step I would remove.
 - A short answer is fine. If I say “undecided,” keep the choice open. If I say “doesn’t apply,” move on.
 - After I answer the last batch, sum up what belongs in the first version, what can wait, and what I still need to decide. Then write the PRD.
+
+## Decisions I usually make
+
+- I start with one real task. Who does it, what do they do today, and what would a successful finish look like?
+- I decide who can see, change, and approve each item. Two people with the same role may have different assignments.
+- I put the most frequent action first. I keep labels, status, and errors that help someone finish it.
+- I decide what happens after a correction or cancellation. Some details should update immediately. Others need a history.
+- I ask what the user sees while waiting, after success, and when something fails.
+- I write down the choice and why I made it. When I change my mind, I update the place where the rule lives.
+
+## Micro-skills I use when writing
+
+- **Turn a preference into a requirement.** When I say something should be easy, ask me to walk through it. Write down the action I expect and what I should see afterward.
+- **Find the missing rule.** Take a story that sounds finished and change one detail. What if a different person tries it, or the same person tries twice? Use my answer to tighten the acceptance criteria.
+- **Capture a trade-off.** When two options both make sense, write down what each would mean for the user. Record my choice, the reason, and what would make me revisit it.
 
 ## Give me one place to start reading
 
@@ -58,3 +68,28 @@ Pick one story. Follow the person from their first action to the result, then tr
 Give each rule one home and link to it elsewhere. Label suggestions as proposals. If we can’t verify how something works today, write `unverified`. If two sources disagree, write down the choice I need to make and link to it from the overview.
 
 Finish by giving me the path to the overview and, if a decision is still open, the one that matters most for the first release.
+
+## Mistakes to check next time
+
+| Where I can lose time | What to do next cycle |
+| --- | --- |
+| I have a clear outcome in mind but leave a key constraint implicit. | State the deliverable, its location, and any hard minimum in the first request. |
+| An example carries old product details into a new project. | Say what to borrow from the example, such as its questions or document layout. Supply fresh facts for the new product. |
+| I settle the normal flow and discover the exception during development. | Before building, walk through one duplicate, one reversal, and one permission failure. Decide what each person sees afterward. |
+| Extra screens and explanations accumulate as features grow. | Walk through the most common task. Remove a step or sentence if it serves no decision. |
+| A guide ends up in several files and I have to decide which copy to edit. | Keep one home for each topic. Add a file when it answers a distinct question. |
+
+## What I still want to learn about how I work
+
+- When I have several good ideas, how do I actually choose which one to build first?
+- Which preferences can I describe up front, and which do I discover only when I try a first version?
+- When I give Codex an example, what do I expect it to copy? Which details do I assume it will ignore?
+- Which decisions do I want Codex to make on its own, and when do I want it to ask me?
+- When I ask for a change, what triggered it? Did I learn something new, or did the first version miss something I already knew?
+- What convinces me a feature is good enough to move on?
+
+## What to carry into my next PRD
+
+At the start of a cycle, read my usual decisions and mistakes. Use them to pick better questions. My answers for the current product decide its requirements.
+
+At the end, look for a moment when I had to correct the plan. If I say a preference should carry forward, or the same lesson keeps coming up, update the relevant decision, micro-skill, or mistake here. Write it in one sentence I can use next time. If my preference changed, revise the old entry. Keep choices specific to this product in its decision log. Put a reusable question that helped settle the issue in the [discovery questions](discovery-questions.md).
