@@ -1,5 +1,7 @@
 # Discovery questions
 
+Use this as an optional question bank. Reuse existing answers and ask only about critical gaps; there is no minimum question count.
+
 ## Updating this list for the next cycle
 
 After the interview, look for a decision you had to revisit. If a follow-up question finally settled it, add that question under the relevant topic. Rewrite questions that needed explanation and merge any that consistently produced the same answer. Keep the wording usable across products and renumber the list after edits.

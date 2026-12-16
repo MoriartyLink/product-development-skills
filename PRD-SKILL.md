@@ -12,11 +12,13 @@ Tell me what you think I want to build in a sentence. Use a real example from my
 
 If I share an old document, use it to see how I like things organized. Get the facts for this product from me and from evidence I share about it. Use the slide template for the topics to cover. The file lists below also work if the slides are unavailable. [PRD slide template](https://docs.google.com/presentation/d/17RV8TUWnpRKk9Hlz7eUbz0ib7jvVD1l9ei3a_HVzwBI/edit?usp=sharing)
 
-- Start each cycle with the latest [discovery questions](discovery-questions.md). In your first reply, ask six numbered questions. Wait for my answers before sending the next batch.
-- Ask me **at least 50 distinct questions** across the whole product. Count the questions you actually ask me. Keep track of my answers by number.
-- Use my answers to shape what comes next. If I already covered something or a question doesn’t fit, ask about a gap. If I say “keep it simple,” ask which step I would remove.
-- A short answer is fine. If I say “undecided,” keep the choice open. If I say “doesn’t apply,” move on.
-- After I answer the last batch, sum up what belongs in the first version, what can wait, and what I still need to decide. Then write the PRD.
+- Read existing conversation, source files, and confirmed answers before asking questions.
+- Use the [discovery questions](discovery-questions.md) as an optional coverage bank. Ask only about critical gaps, in batches of up to six. There is no minimum question count.
+- Reuse confirmed answers. Accept “undecided” and “not applicable.” Keep unresolved choices visible and continue independent drafting.
+- Keep the smallest useful MVP. Use short requirements and critical exceptions; remove helper paragraphs and editing tips from the deliverable.
+- When enough information is available, summarize scope and open decisions, then create the editable HTML and supporting Markdown.
+
+Follow [the reusable prompt](codex-prd-prompt%20v2.md) for the visual document requirements. Use [MVP-PRD-Template.html](MVP-PRD-Template.html) for layout and editing behavior. It is a populated Event Pass example, not a source of facts for other products. Preserve goal/task/tool cards with task owners, past tools, and system tools. Mark inferred past tools **Assumed**. Use flexible role-based swimlanes with small actions, decisions, handoffs, and critical exception paths.
 
 When I give a vague answer or face two plausible choices, use the [writing micro-skills](micro-skills.md) to turn the answer into a requirement I can check. Use the [PRD document structure](prd-structure.md) for the files, audience, and handoff.
 
@@ -26,7 +28,7 @@ Read [mistakes to check](mistakes-to-check.md). Walk through one story as the pe
 
 ## Diligence · Make the handoff trustworthy
 
-Show what I agreed to, what you proposed, and what evidence supports claims about the current product. Mark behavior without evidence as `unverified`. Identify who owns an unresolved decision. Keep private examples out of reusable notes. Make AI's drafting role and the decisions needing human review clear to the people who will use the PRD. Finish with the path to `context/project-overview.md` and the open choice that matters most for the first release.
+Show what I agreed to, what you proposed, and what evidence supports claims about the current product. Mark behavior without evidence as `unverified`. Identify who owns an unresolved decision. Keep private examples out of reusable notes. Make AI's drafting role and the decisions needing human review clear to the people who will use the PRD. Finish with paths to the HTML and `context/project-overview.md` and the open choice that matters most for the first release.
 
 ## Learn from this cycle
 
