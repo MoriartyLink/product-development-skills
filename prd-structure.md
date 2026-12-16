@@ -30,7 +30,7 @@ Find out where I want the files saved. Keep this work to documentation and put e
 
 ### Editable HTML · `MVP-PRD-Template.html`
 
-Use the bundled HTML as a layout reference. Replace Event Pass content with evidence for the current product. Include the overview, full cycle, modules, reference tables, and separate role manuals. Show Version 0.0.1 in metadata and at the bottom unless a different version is requested.
+Use the bundled HTML as a layout reference. Fill the blank fields with evidence for the current product. Include the overview, full cycle, modules, reference tables, and separate role manuals. Show Version 0.0.1 in metadata and at the bottom unless a different version is requested.
 
 For every module, keep the goal arrow and yellow task cards with user owners. Place yellow Past tool cards and blue System tool cards beneath their tasks. Alternatives are past methods, not extra product features. Mark unconfirmed tools Assumed.
 

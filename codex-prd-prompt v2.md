@@ -13,7 +13,7 @@ Codex, help me turn this product idea into a simple MVP product requirements doc
 - **First release** — [What must work on day one? What can wait? Write “undecided” where needed.]
 - **Constraints and evidence** — [Devices, operating conditions, deadlines, existing code, interviews, or other source material.]
 - **Output folder** — [A dedicated directory, e.g. `planning/library-booking/`.]
-- **HTML reference** — [Default: `MVP-PRD-Template.html`; use its layout and editing behavior. Its Event Pass content is sample content unless this project is Event Pass.]
+- **HTML reference** — [Default: `MVP-PRD-Template.html`; use its layout and editing behavior. It is a blank reusable template.]
 - **Document version** — [Default: `0.0.1`; show the same version in metadata and at the bottom of the HTML.]
 - **Past output examples, if available** — [Paths to a previous project's `docs/` and `context/` folders.]
 

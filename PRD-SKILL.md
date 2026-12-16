@@ -18,7 +18,7 @@ If I share an old document, use it to see how I like things organized. Get the f
 - Keep the smallest useful MVP. Use short requirements and critical exceptions; remove helper paragraphs and editing tips from the deliverable.
 - When enough information is available, summarize scope and open decisions, then create the editable HTML and supporting Markdown.
 
-Follow [the reusable prompt](codex-prd-prompt%20v2.md) for the visual document requirements. Use [MVP-PRD-Template.html](MVP-PRD-Template.html) for layout and editing behavior. It is a populated Event Pass example, not a source of facts for other products. Preserve goal/task/tool cards with task owners, past tools, and system tools. Mark inferred past tools **Assumed**. Use flexible role-based swimlanes with small actions, decisions, handoffs, and critical exception paths.
+Follow [the reusable prompt](codex-prd-prompt%20v2.md) for the visual document requirements. Use [MVP-PRD-Template.html](MVP-PRD-Template.html) for layout and editing behavior. It is a blank reusable template; fill its placeholders with evidence for the current product. Preserve goal/task/tool cards with task owners, past tools, and system tools. Mark inferred past tools **Assumed**. Use flexible role-based swimlanes with small actions, decisions, handoffs, and critical exception paths.
 
 When I give a vague answer or face two plausible choices, use the [writing micro-skills](micro-skills.md) to turn the answer into a requirement I can check. Use the [PRD document structure](prd-structure.md) for the files, audience, and handoff.
 
