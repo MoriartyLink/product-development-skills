@@ -1,8 +1,8 @@
 # Product Development Skills
 
-[![Version](https://img.shields.io/badge/version-0.0.1-2563eb)](MVP-PRD-Template.html) [![Template](https://img.shields.io/badge/template-editable%20HTML-16a34a)](MVP-PRD-Template.html) [![Prompt](https://img.shields.io/badge/prompt-v2.1-7c3aed)](codex-prd-prompt%20v2.md) ![License](https://img.shields.io/badge/license-not%20specified-6b7280)
+[![Version](https://img.shields.io/badge/version-0.0.1-2563eb)](MVP-PRD-Template.html) [![Template](https://img.shields.io/badge/template-editable%20HTML-16a34a)](MVP-PRD-Template.html) [![Prompt](https://img.shields.io/badge/prompt-v2.1-7c3aed)](codex-prd-prompt%20v2.md) [![License](https://img.shields.io/badge/license-MIT-6b7280)](LICENSE)
 
-A PRD harness for an existing project. Clone it into the project folder, let Codex inspect the implementation and project notes, and use that evidence to fill a **copy** of the blank HTML template. The result is an editable MVP product requirements document that separates verified behavior from assumptions and open decisions.
+A reusable PRD workflow for existing software projects. Clone this repository into a project, let Codex inspect its code and notes, and fill a **copy** of the blank HTML template. The resulting MVP product requirements document records verified behavior, assumptions, and open decisions in an editable format.
 
 ## Use it in an existing project
 
@@ -45,4 +45,6 @@ Review the generated PRD against the project. Open `docs/MVP-PRD.html` in a brow
 | [discovery-questions.md](discovery-questions.md) | Optional questions for missing product facts. |
 | [prd-structure.md](prd-structure.md) | Structure for the HTML and supporting Markdown. |
 
-This repository has no license file. The license badge reports that status; it does not grant a license.
+## License
+
+This repository is licensed under the [MIT License](LICENSE). You may use and adapt the prompt, skill notes, and HTML template in your own projects, including commercial projects, provided you retain the copyright and license notice in copies or substantial portions. Your completed PRD can use a license of your choice.
