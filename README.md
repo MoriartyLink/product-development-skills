@@ -1,27 +1,48 @@
-# Product development skills
+# Product Development Skills
 
-Create a simple MVP PRD with editable HTML and supporting Markdown. Start with `$prd-discovery` and a product idea, or use the prompt below.
+[![Version](https://img.shields.io/badge/version-0.0.1-2563eb)](MVP-PRD-Template.html) [![Template](https://img.shields.io/badge/template-editable%20HTML-16a34a)](MVP-PRD-Template.html) [![Prompt](https://img.shields.io/badge/prompt-v2.1-7c3aed)](codex-prd-prompt%20v2.md) ![License](https://img.shields.io/badge/license-not%20specified-6b7280)
 
-## Documents
+A PRD harness for an existing project. Clone it into the project folder, let Codex inspect the implementation and project notes, and use that evidence to fill a **copy** of the blank HTML template. The result is an editable MVP product requirements document that separates verified behavior from assumptions and open decisions.
 
-- [PRD-SKILL.md](PRD-SKILL.md): workflow and links to supporting notes.
-- [codex-prd-prompt v2.md](codex-prd-prompt%20v2.md): reusable prompt, revision **v2.1**.
-- [MVP-PRD-Template.html](MVP-PRD-Template.html): blank editable **Version 0.0.1** template. Download and open it in a browser, then fill it with the current product requirements.
+## Use it in an existing project
 
-The HTML includes goal/task/tool cards with user owners, past-tool placeholders, system tools, detailed swimlanes, and role manuals. Keep critical requirements short. Reuse confirmed answers and ask only about important gaps; there is no interview question quota.
+From the root of your project, clone this repository into a subfolder:
 
-## Start a PRD
-
-```text
-Read and follow codex-prd-prompt v2.md in this repository.
-Use MVP-PRD-Template.html as the layout and editing reference.
-Create a simple MVP PRD for [PRODUCT NAME].
-Use our conversation and [SOURCE FILES / BRIEF].
-Save the editable HTML and supporting Markdown in [OUTPUT FOLDER].
-Reuse confirmed answers; ask only about critical gaps.
-Mark assumptions and open decisions. Show Version 0.0.1 at the bottom.
+```sh
+git clone https://github.com/MoriartyLink/product-development-skills.git
 ```
 
-For an existing PRD, provide its path and request an update using the same rules. Preserve its confirmed product requirements.
+Then ask Codex:
 
-Edit the relevant Markdown file after a cycle. The personal skill points to this folder, so the next cycle uses the updated material. Keep product-specific decisions in the project's decision log.
+```text
+Read product-development-skills/codex-prd-prompt v2.md and
+product-development-skills/PRD-SKILL.md.
+
+Inspect this project to understand its users, implemented workflows, screens,
+data, permissions, and integrations. Use code, configuration, tests, and project
+notes as evidence. Distinguish verified behavior from planned requirements.
+
+Create a simple MVP PRD for this project. Fill a copy of
+product-development-skills/MVP-PRD-Template.html and save the completed HTML
+at docs/MVP-PRD.html. Keep the blank template unchanged. Create the supporting
+Markdown documents in docs/ and context/ as directed by the prompt.
+
+For each module, show the goal, short tasks, responsible users, past tools,
+and system tools. Mark any inferred past tool Assumed. Make the swimlanes show
+small steps, handoffs, decisions, and critical exceptions. Keep only essential
+MVP text. Reuse facts already available and ask me only about critical gaps.
+```
+
+Review the generated PRD against the project. Open `docs/MVP-PRD.html` in a browser, edit fields or cards, and select **Save HTML** to keep a copy. The template version appears at the bottom of the document.
+
+## Files in this repository
+
+| File | Purpose |
+| --- | --- |
+| [PRD-SKILL.md](PRD-SKILL.md) | Discovery and review workflow. |
+| [codex-prd-prompt v2.md](codex-prd-prompt%20v2.md) | Reusable instructions for Codex. |
+| [MVP-PRD-Template.html](MVP-PRD-Template.html) | Blank, editable HTML template, version 0.0.1. |
+| [discovery-questions.md](discovery-questions.md) | Optional questions for missing product facts. |
+| [prd-structure.md](prd-structure.md) | Structure for the HTML and supporting Markdown. |
+
+This repository has no license file. The license badge reports that status; it does not grant a license.
