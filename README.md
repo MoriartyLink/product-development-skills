@@ -2,14 +2,16 @@
 
 [![Version](https://img.shields.io/badge/version-0.0.1-2563eb)](MVP-PRD-Template.html) [![Template](https://img.shields.io/badge/template-editable%20HTML-16a34a)](MVP-PRD-Template.html) [![Prompt](https://img.shields.io/badge/prompt-v2.1-7c3aed)](codex-prd-prompt%20v2.md) [![License](https://img.shields.io/badge/license-MIT-6b7280)](LICENSE)
 
-Turn an existing MVP app or a new product idea into a clear product requirements document (PRD). Use Codex with the reusable prompt and blank HTML template to produce an editable PRD, with supporting Markdown documents.
+Turn an existing MVP app or a new product idea into a clear product requirements document (PRD). Use any AI agent harness—Claude Code, Codex, or others—with the reusable prompt and blank HTML template to produce an editable PRD, with supporting Markdown documents.
+
+Choose a harness that can read your project files and write HTML and Markdown. The workflow is harness-independent: use the prompts below with your preferred agent. The `codex-prd-prompt v2.md` filename is retained for existing links; its instructions can be used with any harness.
 
 ## Choose your starting point
 
 | Starting point | How it works |
 | --- | --- |
-| **Existing MVP app** | Codex inspects the project and documents its workflows, screens, data, and rules using implementation evidence. |
-| **New product idea** | Brainstorm with Codex to define the problem, users, essential workflows, and smallest useful MVP before generating the PRD. |
+| **Existing MVP app** | Your agent inspects the project and documents its workflows, screens, data, and rules using implementation evidence. |
+| **New product idea** | Brainstorm with your agent to define the problem, users, essential workflows, and smallest useful MVP before generating the PRD. |
 
 ### 1. Create a PRD from an existing MVP app
 
@@ -19,7 +21,7 @@ Open your app's project folder and clone this repository into it:
 git clone https://github.com/MoriartyLink/product-development-skills.git
 ```
 
-Start Codex in the app's project folder and use this prompt:
+Start your preferred harness (Claude Code, Codex, or another agent) in the app's project folder and use this prompt:
 
 ```text
 Read product-development-skills/codex-prd-prompt v2.md and
@@ -51,7 +53,7 @@ cd my-product
 git clone https://github.com/MoriartyLink/product-development-skills.git
 ```
 
-Start Codex in `my-product` and use this prompt:
+Start your preferred harness in `my-product` and use this prompt:
 
 ```text
 Read product-development-skills/codex-prd-prompt v2.md and
@@ -85,7 +87,7 @@ Both paths produce `docs/MVP-PRD.html` and supporting Markdown. Review the scope
 | File | Purpose |
 | --- | --- |
 | [PRD-SKILL.md](PRD-SKILL.md) | Discovery and review workflow. |
-| [codex-prd-prompt v2.md](codex-prd-prompt%20v2.md) | Reusable instructions for Codex. |
+| [codex-prd-prompt v2.md](codex-prd-prompt%20v2.md) | Reusable instructions for any AI agent harness, including Claude Code and Codex. |
 | [MVP-PRD-Template.html](MVP-PRD-Template.html) | Blank, editable HTML template, version 0.0.1. |
 | [discovery-questions.md](discovery-questions.md) | Optional questions for missing product facts. |
 | [prd-structure.md](prd-structure.md) | Structure for the HTML and supporting Markdown. |
