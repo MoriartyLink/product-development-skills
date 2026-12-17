@@ -2,38 +2,83 @@
 
 [![Version](https://img.shields.io/badge/version-0.0.1-2563eb)](MVP-PRD-Template.html) [![Template](https://img.shields.io/badge/template-editable%20HTML-16a34a)](MVP-PRD-Template.html) [![Prompt](https://img.shields.io/badge/prompt-v2.1-7c3aed)](codex-prd-prompt%20v2.md) [![License](https://img.shields.io/badge/license-MIT-6b7280)](LICENSE)
 
-A reusable PRD workflow for existing software projects. Clone this repository into a project, let Codex inspect its code and notes, and fill a **copy** of the blank HTML template. The resulting MVP product requirements document records verified behavior, assumptions, and open decisions in an editable format.
+Turn an existing MVP app or a new product idea into a clear product requirements document (PRD). Use Codex with the reusable prompt and blank HTML template to produce an editable PRD, with supporting Markdown documents.
 
-## Use it in an existing project
+## Choose your starting point
 
-From the root of your project, clone this repository into a subfolder:
+| Starting point | How it works |
+| --- | --- |
+| **Existing MVP app** | Codex inspects the project and documents its workflows, screens, data, and rules using implementation evidence. |
+| **New product idea** | Brainstorm with Codex to define the problem, users, essential workflows, and smallest useful MVP before generating the PRD. |
+
+### 1. Create a PRD from an existing MVP app
+
+Open your app's project folder and clone this repository into it:
 
 ```sh
 git clone https://github.com/MoriartyLink/product-development-skills.git
 ```
 
-Then ask Codex:
+Start Codex in the app's project folder and use this prompt:
 
 ```text
 Read product-development-skills/codex-prd-prompt v2.md and
 product-development-skills/PRD-SKILL.md.
 
-Inspect this project to understand its users, implemented workflows, screens,
-data, permissions, and integrations. Use code, configuration, tests, and project
-notes as evidence. Distinguish verified behavior from planned requirements.
+Create a PRD from this existing MVP app. Inspect its code, configuration,
+tests, and project notes to understand the users, implemented workflows,
+screens, data, permissions, and integrations. Cite the relevant project files.
+Distinguish behavior supported by evidence from planned requirements and
+unverified behavior. Ask me only about critical gaps.
 
-Create a simple MVP PRD for this project. Fill a copy of
-product-development-skills/MVP-PRD-Template.html and save the completed HTML
-at docs/MVP-PRD.html. Keep the blank template unchanged. Create the supporting
-Markdown documents in docs/ and context/ as directed by the prompt.
+Fill a copy of product-development-skills/MVP-PRD-Template.html and save it
+at docs/MVP-PRD.html. Keep the blank template unchanged and preserve existing
+project documents. Create or update supporting Markdown in docs/ and context/.
 
 For each module, show the goal, short tasks, responsible users, past tools,
-and system tools. Mark any inferred past tool Assumed. Make the swimlanes show
-small steps, handoffs, decisions, and critical exceptions. Keep only essential
-MVP text. Reuse facts already available and ask me only about critical gaps.
+and system tools. Mark inferred past tools Assumed. Show small swimlane steps,
+handoffs, decisions, and critical exceptions. Keep only essential MVP text.
+This task is documentation; do not change the app implementation.
 ```
 
-Review the generated PRD against the project. Open `docs/MVP-PRD.html` in a browser, edit fields or cards, and select **Save HTML** to keep a copy. The template version appears at the bottom of the document.
+### 2. Brainstorm an idea into an MVP PRD
+
+Create a folder for your new idea and clone this repository inside it:
+
+```sh
+mkdir my-product
+cd my-product
+git clone https://github.com/MoriartyLink/product-development-skills.git
+```
+
+Start Codex in `my-product` and use this prompt:
+
+```text
+Read product-development-skills/codex-prd-prompt v2.md and
+product-development-skills/PRD-SKILL.md.
+
+Help me brainstorm this idea into a simple MVP PRD:
+[Describe your idea, who it helps, the problem, and any constraints.]
+
+Work with me to define the users, their current process, the main workflow,
+and the smallest useful first release. Suggest options and explain tradeoffs.
+Ask focused questions in small batches, reuse my answers, and separate MVP
+scope from later ideas. Record agreed decisions, assumptions, and open questions.
+
+Once the essential scope is clear, fill a copy of
+product-development-skills/MVP-PRD-Template.html and save it at docs/MVP-PRD.html.
+Keep the blank template unchanged. Create supporting Markdown in docs/ and
+context/ as directed by the prompt.
+
+For each module, show the goal, short tasks, responsible users, past tools,
+and system tools. Mark inferred past tools Assumed. Show small swimlane steps,
+handoffs, decisions, and critical exceptions. Keep only essential MVP text.
+Label proposed behavior as planned. Generate the PRD; do not build the app yet.
+```
+
+## Review and save your PRD
+
+Both paths produce `docs/MVP-PRD.html` and supporting Markdown. Review the scope, workflows, and open decisions, then open the HTML in a browser. Edit fields or cards and select **Save HTML** to keep your changes. Use **Print / PDF** for a shareable copy.
 
 ## Files in this repository
 
