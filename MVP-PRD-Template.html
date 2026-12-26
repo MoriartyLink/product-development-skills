@@ -170,7 +170,12 @@ function render(){return `<section id="overview"><div class="kicker">PRODUCT REQ
 
 <div class="grid meta">${overview.slice(0,3).map((h,j)=>field('overview.'+j,h)).join('')}</div><aside>${field('vision','Product vision')}</aside><div class="grid">${overview.slice(3).map((h,j)=>field('overview.'+(j+3),h)).join('')}</div><div class="group">${title('road','Vision roadmap')}${table('road')}</div>${terms()}
 <div id="contents" class="row"><h2>Contents</h2>${button('+ Add module','add',data.work.length-1)}</div><div class="index" id="links">${indexList()}</div></section>`+data.work.map(work).join('')+ref.map(k=>'<section id="'+k+'"><div class="kicker">REFERENCE <a href="#contents">Index ↑</a></div>'+title(k,schema[k][0])+table(k)+'</section>').join('')+manual()}
-let active='',dirty=false;
+let active='',dirty=false,noteMode=false,notePoint=null;
+data.notes??=[];
+const noteStyle=document.createElement('style');noteStyle.textContent='.note{position:absolute;z-index:2;max-width:240px;padding:10px 12px;border:1px solid #d3a92f;border-radius:8px;background:#fff7bf;box-shadow:0 4px 12px #163b3b22;white-space:pre-wrap;overflow-wrap:anywhere}.note strong{display:block;font-size:11px;opacity:.65;margin-bottom:3px}.note .remove-note{float:right;border:0;background:transparent;padding:0;color:inherit;font-size:18px}.note-mode{cursor:crosshair!important}';document.head.append(noteStyle);
+const noteButton=document.createElement('button');noteButton.type='button';noteButton.textContent='+ Note';noteButton.dataset.act='note';noteButton.title='Click anywhere in the PRD to place a note';document.querySelector('nav').prepend(noteButton);
+const noteDialog=document.createElement('dialog');noteDialog.id='note-editor';noteDialog.innerHTML='<form id="note-form"><h2>Add note</h2><textarea rows="4" id="note-value" placeholder="Write a note…" required></textarea><div class="grid"><label>Font size<select id="note-size"><option value="12px">Small</option><option value="14px" selected>Medium</option><option value="18px">Large</option><option value="24px">Extra large</option></select></label><label>Color<input id="note-color" type="color" value="#132c30"></label><label>Font style<select id="note-style"><option value="normal">Regular</option><option value="italic">Italic</option><option value="bold">Bold</option></select></label></div><div class="row"><button type="button" data-act="cancel-note">Cancel</button><button class="primary" type="submit">Commit as note</button></div></form>';document.body.append(noteDialog);
+function renderNotes(){document.querySelectorAll('.note').forEach(n=>n.remove());data.notes.forEach((n,i)=>{let el=document.createElement('aside');el.className='note';el.dataset.note=i;el.style.left=n.x+'px';el.style.top=n.y+'px';el.style.fontSize=n.size;el.style.color=n.color;el.style.fontStyle=n.style==='italic'?'italic':'normal';el.style.fontWeight=n.style==='bold'?'700':'400';el.innerHTML='<button class="remove-note" data-act="remove-note" data-arg="'+i+'" aria-label="Remove note">×</button><strong>Note</strong>'+esc(n.text);document.body.append(el)})}
 function change(){dirty=true;$('status').textContent='Unsaved changes'}
 function draw(anchor){let pos=window.scrollY;$('app').innerHTML=render();if(anchor)$(anchor)?.scrollIntoView();else window.scrollTo(0,pos)}
 function payload(){return JSON.stringify(data).replace(/</g,'\\u003c')}
@@ -192,6 +197,9 @@ function act(a,arg){
  let i=Number(arg),o=data.work[i],to='';
  switch(a){
  case 'cancel':$('editor').close();return;
+ case 'note':noteMode=true;document.body.classList.add('note-mode');$('status').textContent='Click anywhere to place a note';return;
+ case 'cancel-note':$('note-editor').close();noteMode=false;document.body.classList.remove('note-mode');return;
+ case 'remove-note':data.notes.splice(+arg,1);change();renderNotes();return;
  case 'save':save();return;
  case 'print':window.print();return;
  case 'add':data.work.splice(i+1,0,workflow());to='w'+(i+1);break;
@@ -211,12 +219,14 @@ function act(a,arg){
 }
 function openLabel(el){active=el.dataset.path;$('caption').textContent='Edit '+el.dataset.label.toLowerCase();$('value').value=get(active);$('value').maxLength=80;$('editor').showModal();$('value').focus();$('value').select()}
 document.addEventListener('click',e=>{let el=e.target.closest('[data-path],[data-act]');if(!el)return;if(el.dataset.path)openLabel(el);else act(el.dataset.act,el.dataset.arg)});
+document.addEventListener('click',e=>{if(!noteMode||e.target.closest('nav,dialog,.note,button,input,select,textarea'))return;notePoint={x:e.pageX+12,y:e.pageY+12};noteMode=false;document.body.classList.remove('note-mode');$('note-editor').showModal();$('note-value').focus()});
 document.addEventListener('keydown',e=>{
  if(e.target.matches('[data-path]')&&['Enter',' '].includes(e.key)){e.preventDefault();openLabel(e.target)}
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if(!$('editor').open)save()}
  if(e.target.matches('[data-field]')&&e.key==='Enter'){e.preventDefault();if(e.shiftKey)document.execCommand('insertText',false,'\n');else e.target.blur()}
 });
 $('form').onsubmit=e=>{e.preventDefault();let v=$('value').value.trim().replace(/\s+/g,' ');set(active,v);$('editor').close();change();let g=document.querySelector('[data-path="'+active+'"]'),area=g.closest('.scroll'),left=area.scrollLeft,i=+active.split('.')[1];area.outerHTML=active.includes('.flow.')||active.includes('.roles.')?lane(i):map(i);let fresh=document.querySelector('[data-path="'+active+'"]');fresh.closest('.scroll').scrollLeft=left;fresh.focus({preventScroll:true})};
+document.getElementById('note-form').onsubmit=e=>{e.preventDefault();let text=$('note-value').value.trim();if(!text||!notePoint)return;data.notes.push({text,x:notePoint.x,y:notePoint.y,size:$('note-size').value,color:$('note-color').value,style:$('note-style').value});$('note-form').reset();$('note-editor').close();change();renderNotes()};
 document.addEventListener('input',e=>{let el=e.target,p=el.dataset.field;if(!p)return;set(p,el.innerText.replace(/\r/g,'').replace(/\n$/,''));change();if(p.startsWith('titles.')||/^work\.\d+\.(id|name)$/.test(p))$('links').innerHTML=indexList()});
 document.addEventListener('focusout',e=>{if(e.target.dataset.field&&!get(e.target.dataset.field).trim()){set(e.target.dataset.field,'');e.target.textContent=''}});
 document.addEventListener('change',e=>{let el=e.target;if(el.dataset.focus!==undefined){data.work[el.dataset.focus].focus=+el.value;change();draw();return}
@@ -224,4 +234,5 @@ document.addEventListener('change',e=>{let el=e.target;if(el.dataset.focus!==und
 });
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 $('app').innerHTML=render();
+renderNotes();
 </script></body></html>
